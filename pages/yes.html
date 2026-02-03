@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You Said Yes!</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❤️</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="hearts-background"></div>
+    <div class="container success-page">
+        <img src="../images/cat_gif.gif" alt="Celebration" class="celebration-gif">
+        <h1 class="success-message">Thank you for being my valentine! Let's have lots of fun on February 14th. I love you ❤️</h1>
+        <p class="signature">- Joseph</p>
+        <button id="secretBtn" class="secret-btn">Secret Button</button>
+    </div>
+    <script>
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            
+            document.querySelector('.hearts-background').appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+
+        // Create happy cat
+        function createHappyCat() {
+            const cat = document.createElement('img');
+            cat.classList.add('crying-cat');
+            
+            // Random selection from the three happy cat images
+            const catImages = ['../images/happy_cat_1.webp', '../images/happy_cat_2.jpg', '../images/happy_cat_3.png'];
+            cat.src = catImages[Math.floor(Math.random() * catImages.length)];
+            
+            cat.style.left = Math.random() * 100 + '%';
+            cat.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            
+            document.querySelector('.hearts-background').appendChild(cat);
+            
+            setTimeout(() => {
+                cat.remove();
+            }, 5000);
+        }
+
+        // Create hearts periodically
+        setInterval(createHeart, 300);
+        
+        // Create happy cats periodically
+        
+        // Secret button appears after 10 seconds
+        setTimeout(() => {
+            document.getElementById('secretBtn').style.opacity = '1';
+        }, 10000);
+        
+        // Secret button click
+        document.getElementById('secretBtn').addEventListener('click', () => {
+            window.location.href = 'game.html';
+        });
+        setInterval(createHappyCat, 800);
+    </script>
+</body>
+</html>
